@@ -29,7 +29,9 @@ transducers = {
 
 
 horizontal_spacing = st.sidebar.number_input('Horizontal spacing (mm)', min_value=0.0,
-                                             max_value=500.0, value=370.0, step=1.0) * 1e-3
+                                             max_value=600.0, value=370.0, step=1.0) * 1e-3
+vertical_spacing = st.sidebar.number_input('Vertical spacing (mm)', min_value=-500.0,
+                                             max_value=500.0, value=0.0, step=1.0) * 1e-3
 
 t1_name = st.sidebar.selectbox('T1 type', options=transducers.keys(), index=0)
 t2_name = st.sidebar.selectbox('T2 type', options=transducers.keys(), index=2)
@@ -45,7 +47,7 @@ t2_spacer = st.sidebar.slider('T2 spacer (mm)', min_value=0.0, max_value=15.0, v
 
 # Transducer spacing (centre to centre)
 # horizontal_spacing = 0.370  # [m] transducer 2 is always to the right of transducer 1
-vertical_spacing = 0.0  # [m] +ve means transducer 2 is higher than transducer 1
+# vertical_spacing = 0.0  # [m] +ve means transducer 2 is higher than transducer 1
 
 system = []
 # spacer units are m, negative values make T2 point towards T1
@@ -132,9 +134,9 @@ for t1, t2 in system:
              f'Horiz. spacing: {horizontal_spacing*1000:.1f} mm\n\n')
 
     if cross_depth:
-        label += f'Beams centres cross at {cross_depth:.1f} m'
+        label += f'Beam centres cross at {cross_depth:.1f} m'
     else:
-        label += 'Beams centres do not cross'
+        label += 'Beam centres do not cross'
 
     ax.text(1.1, .5, label, transform=ax.transAxes, verticalalignment='center')
 
@@ -142,9 +144,8 @@ for t1, t2 in system:
     ax.set_xlabel('x [m]')
     ax.set_ylabel('y [m]')
     ax.set_title('')
-    savefile = f'Beam overlap for {t1["freq"]} {t2["freq"]} kHz system.png'
 
     st.pyplot(fig)
 
-
+    # savefile = f'Beam overlap for {t1["freq"]} {t2["freq"]} kHz system.png'
     # fig.savefig(savefile, bbox_inches='tight', dpi=300)
